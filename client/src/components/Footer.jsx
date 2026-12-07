@@ -59,22 +59,24 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="font-black text-white">Quick Links</h3>
-            <div className="mt-5 space-y-4 text-sm">
-              <Link to="/" className="mks-footer-link block">Home</Link>
-              <Link to="/products" className="mks-footer-link block">Shop Products</Link>
-              <Link to="/products" className="mks-footer-link block">Categories</Link>
-              <Link to="/cart" className="mks-footer-link block">Shopping Cart</Link>
-            </div>
+           <h3 className="font-black text-white">Quick Links</h3>
+         
+           <div className="mt-5 flex flex-col items-start gap-2 text-sm">
+             <Link to="/" className="mks-footer-link">Home</Link>
+             <Link to="/products" className="mks-footer-link">Shop Products</Link>
+             <Link to="/products" className="mks-footer-link">Categories</Link>
+             <Link to="/cart" className="mks-footer-link">Shopping Cart</Link>
+           </div>
           </div>
 
           <div>
             <h3 className="font-black text-white">Customer Care</h3>
-            <div className="mt-5 space-y-4 text-sm">
-              <Link to="/profile" className="mks-footer-link block">My Account</Link>
-              <Link to="/my-orders" className="mks-footer-link block">My Orders</Link>
-              <Link to="/addresses" className="mks-footer-link block">My Addresses</Link>
-              <Link to="/login" className="mks-footer-link block">Sign In</Link>
+          
+            <div className="mt-5 flex flex-col items-start gap-2 text-sm">
+              <Link to="/profile" className="mks-footer-link">My Account</Link>
+              <Link to="/my-orders" className="mks-footer-link">My Orders</Link>
+              <Link to="/addresses" className="mks-footer-link">My Addresses</Link>
+              <Link to="/login" className="mks-footer-link">Sign In</Link>
             </div>
           </div>
 

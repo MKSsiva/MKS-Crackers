@@ -1,0 +1,251 @@
+.mks-promo-slider {
+  min-height: 390px;
+  isolation: isolate;
+  background: #100d20;
+  color: white;
+  perspective: 1200px;
+}
+
+.mks-promo-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -3;
+  background: #100d20;
+}
+
+.mks-promo-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.12) rotateY(8deg);
+  filter: brightness(0.7);
+  transition:
+    opacity 1.1s ease,
+    transform 5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 1s ease;
+}
+
+.mks-promo-slide.active {
+  opacity: 1;
+  transform: scale(1) rotateY(0deg);
+  filter: brightness(1);
+  animation: mksPromoZoom 5s ease both;
+}
+
+.mks-promo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 7, 22, 0.94) 0%,
+      rgba(13, 9, 27, 0.78) 48%,
+      rgba(18, 8, 26, 0.48) 100%
+    );
+}
+
+.mks-promo-orb {
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: mksPromoFloat 7s ease-in-out infinite alternate;
+}
+
+.mks-promo-orb-one {
+  top: -100px;
+  right: 8%;
+  background: rgba(249, 115, 22, 0.3);
+}
+
+.mks-promo-orb-two {
+  bottom: -120px;
+  left: 12%;
+  background: rgba(220, 38, 38, 0.24);
+  animation-delay: 1.5s;
+}
+
+.mks-promo-content {
+  animation: mksPromoContentIn 0.9s ease both;
+}
+
+.mks-promo-card-wrap {
+  perspective: 1000px;
+  animation: mksPromoCardFloat 4s ease-in-out infinite;
+}
+
+.mks-promo-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 24px;
+  border: 1px solid rgba(253, 224, 71, 0.35);
+  border-radius: 30px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.17),
+    rgba(0, 0, 0, 0.4)
+  );
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px);
+  text-align: center;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.mks-promo-card:hover {
+  transform: rotateY(-8deg) rotateX(5deg) translateY(-8px);
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(251, 191, 36, 0.15);
+}
+
+.mks-promo-discount {
+  margin: 8px 0;
+  font-size: clamp(4rem, 8vw, 6rem);
+  font-weight: 950;
+  line-height: 1.1;
+  background: linear-gradient(120deg, #fff7ad, #fbbf24, #f97316);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 15px rgba(249, 115, 22, 0.25));
+}
+
+.mks-promo-arrow {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.38);
+  color: white;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  transform: translateY(-50%);
+}
+
+.mks-promo-arrow:hover {
+  border-color: #fbbf24;
+  background: #ea580c;
+  box-shadow: 0 0 25px rgba(249, 115, 22, 0.5);
+  transform: translateY(-50%) scale(1.12);
+}
+
+.mks-promo-dots {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  bottom: 22px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mks-promo-dot {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.mks-promo-dot.active {
+  width: 30px;
+  background: #fbbf24;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.65);
+}
+
+@keyframes mksPromoZoom {
+  from {
+    transform: scale(1.12) rotateY(8deg);
+  }
+  to {
+    transform: scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes mksPromoFloat {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(25px, 20px, 0);
+  }
+}
+
+@keyframes mksPromoCardFloat {
+  0%, 100% {
+    transform: translateY(0) rotateY(-3deg);
+  }
+  50% {
+    transform: translateY(-12px) rotateY(3deg);
+  }
+}
+
+@keyframes mksPromoContentIn {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .mks-promo-slider {
+    min-height: 620px;
+  }
+
+  .mks-promo-arrow {
+    top: auto;
+    bottom: 16px;
+    width: 36px;
+    height: 36px;
+    transform: none;
+  }
+
+  .mks-promo-arrow:hover {
+    transform: scale(1.08);
+  }
+
+  .mks-promo-dots {
+    bottom: 29px;
+  }
+
+  .mks-promo-card-wrap {
+    max-width: 260px;
+  }
+
+  .mks-promo-card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mks-promo-slide,
+  .mks-promo-orb,
+  .mks-promo-card-wrap,
+  .mks-promo-content {
+    animation: none !important;
+    transition: none !important;
+  }
+}

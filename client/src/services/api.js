@@ -2,9 +2,6 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: "http://localhost:5000/api",
-  headers: {
-    "Content-Type": "application/json",
-  },
 });
 
 // Automatically attach JWT token
@@ -14,6 +11,15 @@ api.interceptors.request.use(
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    // Let the browser set the multipart boundary for image uploads.
+    if (config.data instanceof FormData) {
+      config.headers.delete?.("Content-Type");
+
+      if (config.headers["Content-Type"]) {
+        delete config.headers["Content-Type"];
+      }
     }
 
     return config;
@@ -150,10 +156,41 @@ export const getAdminHomepagePromo = async () => {
   return response.data;
 };
 
-export const updateHomepagePromo = async (data) => {
+// export const updateHomepagePromo = async (data) => {
+//   const response = await api.put(
+//     "/homepage/admin/promo",
+//     data
+//   );
+
+//   return response.data;
+// };
+export const updateHomepagePromo = async (promoData) => {
   const response = await api.put(
     "/homepage/admin/promo",
-    data
+    promoData
+  );
+
+  return response.data;
+};
+
+export const uploadHomepagePromoImage = async (file) => {
+  if (!file) {
+    throw new Error("Please select an image.");
+  }
+
+  const formData = new FormData();
+  formData.append("image", file);
+
+  // Do not manually set Content-Type.
+  // The browser/Axios will add the multipart boundary.
+  const response = await api.post(
+    "/homepage/admin/promo/image",
+    formData,
+    {
+      headers: {
+        "Content-Type": undefined,
+      },
+    }
   );
 
   return response.data;
@@ -242,6 +279,8 @@ export const checkoutOrder = async (data) => {
   const response = await api.post("/orders/checkout", data);
   return response.data;
 };
+
+
 export default api;
 
 
