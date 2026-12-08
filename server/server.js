@@ -8,6 +8,7 @@ import morgan from "morgan";
 import homepageRoutes from "./routes/homepageRoutes.js";
 import homepageHeroRoutes from "./routes/homepageHeroRoutes.js";
 import homepagePromoRoutes from "./routes/homepagePromoRoutes.js";
+import homepagePromoUploadRoutes from "./routes/homepagePromoUploadRoutes.js";
 import adminHomepageRoutes from "./routes/adminHomepageRoutes.js";
 import adminDashboardRoutes from "./routes/adminDashboardRoutes.js";
 import adminOrderRoutes from "./routes/adminOrderRoutes.js";
@@ -90,6 +91,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/homepage", homepageRoutes);
 app.use("/api/homepage", homepageHeroRoutes);
 app.use("/api/homepage", homepagePromoRoutes);
+app.use("/api/homepage", homepagePromoUploadRoutes);
 app.use("/api/admin/homepage", adminHomepageRoutes);
 app.use("/api/admin/orders", adminOrderRoutes);
 

@@ -95,14 +95,16 @@
 }
 
 .mks-footer-link {
-  color: #aab1c4;
-  transition: color .25s, transform .25s;
   display: inline-block;
+  width: fit-content;
+  color: #aab1c4;
+  line-height: 1.8;
+  transition: color .25s, transform .25s;
 }
 
 .mks-footer-link:hover {
   color: #ffc857;
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
 .mks-glow {

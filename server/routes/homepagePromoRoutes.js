@@ -1,5 +1,11 @@
 import express from "express";
 
+import homepagePromoUpload from "../middleware/homepagePromoUploadMiddleware.js";
+
+import {
+  uploadHomepagePromoImage,
+} from "../controllers/homepagePromoController.js";
+
 import {
   getHomepagePromo,
   getAdminHomepagePromo,
@@ -38,6 +44,14 @@ router.put(
   verifyToken,
   requireAdmin,
   updateHomepagePromo
+);
+
+router.post(
+  "/admin/promo/image",
+  verifyToken,
+  requireAdmin,
+  homepagePromoUpload.single("image"),
+  uploadHomepagePromoImage
 );
 
 export default router;
