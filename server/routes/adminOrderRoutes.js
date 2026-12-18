@@ -5,6 +5,9 @@ import {
   getAllOrders,
   getAdminOrderDetails,
   updateOrderStatus,
+  updateAdminOrderPayment,
+  deleteAdminOrder,
+  deleteBulkAdminOrders,
 } from "../controllers/adminOrderController.js";
 
 import {
@@ -15,21 +18,24 @@ import {
 const router = express.Router();
 
 const adminOrderRateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per window
+  windowMs: 15 * 60 * 1000,
+  max: 100,
   standardHeaders: true,
   legacyHeaders: false,
 });
 
-router.use(adminOrderRateLimiter);
-
 // All admin order operations require admin authentication.
+router.use(adminOrderRateLimiter);
 router.use(verifyToken, requireAdmin);
 
 router.get("/", getAllOrders);
 
-router.get("/:id", getAdminOrderDetails);
+router.delete("/bulk", deleteBulkAdminOrders);
 
+router.get("/:id", getAdminOrderDetails);
 router.put("/:id/status", updateOrderStatus);
+router.put("/:id/payment", updateAdminOrderPayment);
+
+router.delete("/:id", deleteAdminOrder);
 
 export default router;
