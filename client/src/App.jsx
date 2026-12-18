@@ -1,5 +1,6 @@
 import "./styles/3d-theme.css";
 import "./styles/landing-3d.css";
+import "./styles/admin-3d.css";
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -24,6 +25,7 @@ import HomepageHero from "./pages/admin/HomepageHero";
 import HomepagePromo from "./pages/admin/HomepagePromo";
 import Categories from "./pages/admin/Categories";
 import AdminProducts from "./pages/admin/Products";
+import AdminOrders from "./pages/admin/AdminOrders";
 import FeatureManagement from "./pages/admin/Homepage/FeatureManagement"; 
 const App = () => {
   return (
@@ -67,8 +69,8 @@ const App = () => {
           {/* Homepage */}
            <Route path="homepage/features" element={<FeatureManagement />} />
           <Route path="categories" element={<Categories />} />
-                   <Route path="products" element={<AdminProducts />} />
-          
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="orders" element={<AdminOrders />} />
         </Route>
       </Route>
     </Routes>

@@ -59,7 +59,7 @@ const HomepagePromo = () => {
       setLoading(true);
       setError("");
 
-      const response = await api.get("/homepage/admin/promo");
+      const response = await getAdminHomepagePromo();
       const data = response?.data ?? response;
 
       if (data.success && data.promo) {
@@ -267,10 +267,7 @@ const HomepagePromo = () => {
         sort_order: Number(form.sort_order || 0),
       };
 
-      const response = await api.put(
-        "/homepage/admin/promo",
-        payload
-      );
+      const response = await updateHomepagePromo(payload);
 
       const data = response?.data ?? response;
 
