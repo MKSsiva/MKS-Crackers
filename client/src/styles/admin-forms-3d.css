@@ -1,0 +1,437 @@
+/* =========================================
+   MKS CRACKERS - FUTURISTIC ADMIN FORMS
+========================================= */
+
+.admin-form-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  padding: 8px;
+  color: #eaf0ff;
+}
+
+.admin-form-page::before,
+.admin-form-page::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  filter: blur(65px);
+  opacity: 0.22;
+  border-radius: 50%;
+}
+
+.admin-form-page::before {
+  width: 220px;
+  height: 220px;
+  top: 30px;
+  right: 5%;
+  background: #f97316;
+}
+
+.admin-form-page::after {
+  width: 190px;
+  height: 190px;
+  bottom: 5%;
+  left: 3%;
+  background: #7c3aed;
+}
+
+.admin-form-heading {
+  color: #f8fafc;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.admin-form-description,
+.admin-form-muted {
+  color: #94a3b8;
+}
+
+.admin-form-subheading {
+  color: #f1f5f9;
+  font-weight: 850;
+}
+
+.admin-form-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.96),
+    rgba(10, 16, 31, 0.98)
+  );
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-form-card:hover {
+  box-shadow:
+    0 26px 55px rgba(0, 0, 0, 0.34),
+    0 0 24px rgba(249, 115, 22, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.admin-form-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  content: "";
+  background: linear-gradient(90deg, #f97316, #ef4444, #a855f7);
+}
+
+.admin-form-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #cbd5e1;
+  font-size: 0.83rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.admin-form-input,
+.admin-form-select,
+.admin-form-textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  background: rgba(7, 13, 27, 0.78);
+  color: #f8fafc;
+  padding: 13px 15px;
+  font-size: 0.9rem;
+  outline: none;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.2),
+    0 3px 8px rgba(0, 0, 0, 0.08);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.admin-form-input::placeholder,
+.admin-form-textarea::placeholder {
+  color: #64748b;
+}
+
+.admin-form-input:focus,
+.admin-form-select:focus,
+.admin-form-textarea:focus {
+  border-color: #fb923c;
+  box-shadow:
+    0 0 0 3px rgba(249, 115, 22, 0.13),
+    0 0 18px rgba(249, 115, 22, 0.12);
+  transform: translateY(-1px);
+}
+
+.admin-form-select option {
+  background: #111827;
+  color: #f8fafc;
+}
+
+.admin-form-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.admin-form-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 45px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 11px 21px;
+  color: white;
+  font-size: 0.88rem;
+  font-weight: 800;
+  background: linear-gradient(120deg, #f97316, #dc2626);
+  box-shadow:
+    0 8px 20px rgba(220, 38, 38, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.admin-form-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow:
+    0 13px 25px rgba(220, 38, 38, 0.34),
+    0 0 18px rgba(249, 115, 22, 0.18);
+}
+
+.admin-form-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.admin-form-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-form-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  padding: 10px 18px;
+  color: #e2e8f0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: rgba(51, 65, 85, 0.55);
+  transition: all 0.25s ease;
+}
+
+.admin-form-button-secondary:hover {
+  border-color: #fb923c;
+  background: rgba(71, 85, 105, 0.65);
+  transform: translateY(-2px);
+}
+
+.admin-form-message {
+  border-radius: 13px;
+  padding: 14px 16px;
+  font-size: 0.87rem;
+  font-weight: 650;
+  backdrop-filter: blur(12px);
+}
+
+.admin-form-error {
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  background: rgba(127, 29, 29, 0.2);
+  color: #fca5a5;
+}
+
+.admin-form-success {
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  background: rgba(20, 83, 45, 0.2);
+  color: #86efac;
+}
+
+.admin-form-divider {
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.admin-form-preview {
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.8);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-form-preview:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.3);
+}
+
+.admin-form-preview img {
+  display: block;
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+}
+
+.admin-form-feature-row {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+  transition: background 0.25s ease;
+}
+
+.admin-form-feature-row:hover {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.admin-form-icon-box {
+  display: flex;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(251, 146, 60, 0.24);
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(249, 115, 22, 0.2),
+    rgba(124, 58, 237, 0.15)
+  );
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  font-size: 1.55rem;
+}
+
+/* =========================================
+   PAGE-SCOPED DARK THEME OVERRIDES
+========================================= */
+
+.admin-form-page .text-gray-900,
+.admin-form-page .text-gray-800,
+.admin-form-page .text-gray-700 {
+  color: #f1f5f9 !important;
+}
+
+.admin-form-page .text-gray-600,
+.admin-form-page .text-gray-500,
+.admin-form-page .text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+.admin-form-page .bg-white,
+.admin-form-page .bg-gray-50 {
+  background: rgba(15, 23, 42, 0.78) !important;
+}
+
+.admin-form-page .border-gray-200,
+.admin-form-page .border-gray-300 {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+.admin-form-page input:not([type="file"]),
+.admin-form-page select,
+.admin-form-page textarea {
+  border-color: rgba(148, 163, 184, 0.25);
+  background-color: rgba(7, 13, 27, 0.78);
+  color: #f8fafc;
+}
+
+.admin-form-page input::placeholder,
+.admin-form-page textarea::placeholder {
+  color: #64748b;
+}
+
+.admin-form-page input:focus,
+.admin-form-page select:focus,
+.admin-form-page textarea:focus {
+  border-color: #fb923c;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.13);
+}
+
+.admin-form-page select option {
+  background: #111827;
+  color: #f8fafc;
+}
+
+.admin-form-page .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(148, 163, 184, 0.15);
+}
+
+.admin-form-page .bg-green-100 {
+  background: rgba(22, 163, 74, 0.16) !important;
+}
+
+.admin-form-page .text-green-700 {
+  color: #86efac !important;
+}
+
+.admin-form-page .bg-gray-100 {
+  background: rgba(148, 163, 184, 0.13) !important;
+}
+
+.admin-form-page .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+.admin-form-page .bg-red-50 {
+  background: rgba(127, 29, 29, 0.2) !important;
+}
+
+.admin-form-page .text-red-600,
+.admin-form-page .text-red-700 {
+  color: #fca5a5 !important;
+}
+
+.admin-form-page .bg-orange-100 {
+  background: rgba(249, 115, 22, 0.16) !important;
+}
+
+.admin-form-page .text-orange-700 {
+  color: #fdba74 !important;
+}
+
+.admin-form-page .hover\:bg-gray-50:hover {
+  background: rgba(148, 163, 184, 0.12) !important;
+}
+
+.admin-form-page .hover\:bg-red-100:hover {
+  background: rgba(127, 29, 29, 0.35) !important;
+}
+
+.admin-form-page .hover\:bg-gray-50:hover {
+  color: #f8fafc !important;
+}
+
+.admin-form-page .admin-form-card > .border-b {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+@media (max-width: 640px) {
+  .admin-form-page {
+    padding: 2px;
+  }
+
+  .admin-form-card {
+    border-radius: 17px;
+    padding: 17px !important;
+  }
+
+  .admin-form-button,
+  .admin-form-button-secondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-form-card,
+  .admin-form-input,
+  .admin-form-button,
+  .admin-form-preview,
+  .admin-form-feature-row {
+    transition: none;
+  }
+}
+
+/* Promo page sections */
+.admin-form-page form > section {
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.96),
+    rgba(10, 16, 31, 0.98)
+  ) !important;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+
+.admin-form-page form > section h2 {
+  color: #f1f5f9 !important;
+}
+
+.admin-form-page form > section h3 {
+  color: #e2e8f0 !important;
+}
+
+.admin-form-page form > section label {
+  color: #cbd5e1 !important;
+}
+
+.admin-form-page form > section img {
+  border-radius: 12px;
+}
+
+.admin-form-page button:focus-visible {
+  outline: 2px solid #fb923c;
+  outline-offset: 3px;
+}
+

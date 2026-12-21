@@ -301,8 +301,8 @@ const HomepagePromo = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 md:p-8">
-      <div className="mx-auto max-w-6xl">
+    <div className="admin-form-page min-h-screen bg-gray-100 p-4 md:p-8">
+      <div className="mx-auto max-w-6xl space-y-7">
         <div className="mb-8">
           <p className="text-sm font-bold uppercase tracking-widest text-orange-600">
             Homepage Management
@@ -347,7 +347,7 @@ const HomepagePromo = () => {
               </span>
             </div>
 
-            <div className="mt-6 rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50/60 p-6 text-center">
+            <div className="mt-6 rounded-2xl border-2 border-dashed border-orange-400/40 bg-orange-500/5 p-6 text-center shadow-inner">
               <div className="text-5xl">🖼️</div>
 
               <h3 className="mt-3 font-bold text-gray-800">
@@ -467,25 +467,27 @@ const HomepagePromo = () => {
           </section>
 
           {/* PROMOTION DETAILS */}
-          <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm md:p-7">
-            <h2 className="text-xl font-black text-gray-900">
-              Promotion Details
-            </h2>
+          <section className="admin-form-card p-5 md:p-7">
+  <h2 className="admin-form-subheading text-xl">
+    Promotion Details
+  </h2>
 
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
-              <div className="md:col-span-2">
-                <label className="mb-2 block text-sm font-bold text-gray-700">
-                  Promotion Title
-                </label>
-                <input
-                  name="title"
-                  value={form.title}
-                  onChange={handleChange}
-                  placeholder="Mega Diwali Sale"
-                  className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                  required
-                />
-              </div>
+  <div className="mt-6 grid gap-5 md:grid-cols-2">
+    <div className="md:col-span-2">
+      <label className="admin-form-label">
+        Promotion Title
+      </label>
+
+      <input
+        name="title"
+        value={form.title}
+        onChange={handleChange}
+        placeholder="Mega Diwali Sale"
+        className="admin-form-input"
+        required
+      />
+    </div>
+  
 
               <div>
                 <label className="mb-2 block text-sm font-bold text-gray-700">

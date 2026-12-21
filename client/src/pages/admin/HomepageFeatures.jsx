@@ -201,17 +201,16 @@ const HomepageFeatures = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="admin-form-page space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">
-          Homepage Features
-        </h1>
+        <h1 className="admin-form-heading text-2xl">
+  Homepage Features
+</h1>
 
-        <p className="mt-1 text-sm text-gray-500">
-          Manage the feature cards displayed on your
-          homepage.
-        </p>
+<p className="admin-form-description mt-1 text-sm">
+  Manage the feature cards displayed on your homepage.
+</p>
       </div>
 
       {/* Messages */}
@@ -232,7 +231,7 @@ const HomepageFeatures = () => {
       )}
 
       {/* Form */}
-      <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="admin-form-card p-5 sm:p-7">
         <div className="mb-5">
           <h2 className="text-lg font-bold text-gray-900">
             {editingId
@@ -252,23 +251,20 @@ const HomepageFeatures = () => {
         >
           {/* Icon */}
           <div>
-            <label
-              htmlFor="icon"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Icon
-            </label>
+            <label htmlFor="icon" className="admin-form-label">
+  Icon
+</label>
 
-            <input
-              id="icon"
-              name="icon"
-              type="text"
-              value={formData.icon}
-              onChange={handleChange}
-              placeholder="Example: 🚚"
-              maxLength={50}
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            />
+<input
+  id="icon"
+  name="icon"
+  type="text"
+  value={formData.icon}
+  onChange={handleChange}
+  placeholder="Example: 🚚"
+  maxLength={50}
+  className="admin-form-input"
+/>
           </div>
 
           {/* Title */}
@@ -362,33 +358,33 @@ const HomepageFeatures = () => {
           {/* Buttons */}
           <div className="flex flex-wrap gap-3 md:col-span-2">
             <button
-              type="submit"
-              disabled={saving}
-              className="rounded-lg bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {saving
-                ? "Saving..."
-                : editingId
-                ? "Update Feature"
-                : "Add Feature"}
-            </button>
+  type="submit"
+  disabled={saving}
+  className="admin-form-button"
+>
+  {saving
+    ? "Saving..."
+    : editingId
+    ? "Update Feature"
+    : "Add Feature"}
+</button>
 
-            {editingId && (
-              <button
-                type="button"
-                onClick={resetForm}
-                disabled={saving}
-                className="rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
-              >
-                Cancel
-              </button>
-            )}
+{editingId && (
+  <button
+    type="button"
+    onClick={resetForm}
+    disabled={saving}
+    className="admin-form-button-secondary"
+  >
+    Cancel
+  </button>
+)}
           </div>
         </form>
       </div>
 
       {/* Feature List */}
-      <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="admin-form-card">
         <div className="border-b border-gray-200 px-6 py-5">
           <h2 className="text-lg font-bold text-gray-900">
             Existing Features
@@ -433,9 +429,9 @@ const HomepageFeatures = () => {
               >
                 {/* Feature Info */}
                 <div className="flex min-w-0 items-start gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-2xl">
-                    {feature.icon}
-                  </div>
+                  <div className="admin-form-icon-box">
+  {feature.icon}
+</div>
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">

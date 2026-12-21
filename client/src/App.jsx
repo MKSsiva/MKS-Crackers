@@ -1,6 +1,7 @@
 import "./styles/3d-theme.css";
 import "./styles/landing-3d.css";
 import "./styles/admin-3d.css";
+import "./styles/admin-forms-3d.css";
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
