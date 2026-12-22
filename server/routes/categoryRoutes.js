@@ -15,6 +15,7 @@ import {
 } from "../middleware/authMiddleware.js";
 
 import { mutationLimiter } from "../middleware/rateLimiters.js";
+import { categoryUpload } from "../middleware/uploadMiddleware.js";
 
 const router = express.Router();
 
@@ -23,8 +24,8 @@ router.get("/", listCategories);
 router.get("/:id", showCategory);
 
 // Admin only — rate-limited write operations
-router.post("/", verifyToken, requireAdmin, mutationLimiter, storeCategory);
-router.put("/:id", verifyToken, requireAdmin, mutationLimiter, editCategory);
+router.post("/", verifyToken, requireAdmin, mutationLimiter, categoryUpload.single("image"), storeCategory);
+router.put("/:id", verifyToken, requireAdmin, mutationLimiter, categoryUpload.single("image"), editCategory);
 router.delete("/:id", verifyToken, requireAdmin, mutationLimiter, removeCategory);
 
 export default router;

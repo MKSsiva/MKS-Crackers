@@ -58,49 +58,50 @@ export const storeCategory = async (req, res) => {
       name,
       slug,
       description,
-      image,
       status,
       sort_order,
     } = req.body;
 
-    if (!name || !slug) {
+    if (!name?.trim() || !slug?.trim()) {
       return res.status(400).json({
         success: false,
-        message: "Name and slug are required",
+        message: "Name and slug are required.",
       });
     }
 
-    const existing = await getCategoryBySlug(slug);
+    const existing = await getCategoryBySlug(slug.trim());
 
     if (existing) {
       return res.status(409).json({
         success: false,
-        message: "Category slug already exists",
+        message: "Category slug already exists.",
       });
     }
 
+    const image = req.file?.path || null;
+
     const id = await createCategory({
-      name,
-      slug,
-      description,
+      name: name.trim(),
+      slug: slug.trim(),
+      description: description?.trim() || null,
       image,
-      status,
-      sort_order,
+      status: status || "active",
+      sort_order: Number(sort_order) || 0,
     });
 
     const category = await getCategoryById(id);
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
-      message: "Category created successfully",
+      message: "Category created successfully.",
       category,
     });
   } catch (error) {
     console.error("Create category error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
-      message: "Failed to create category",
+      message: "Failed to create category.",
     });
   }
 };
@@ -113,15 +114,14 @@ export const editCategory = async (req, res) => {
       name,
       slug,
       description,
-      image,
       status,
       sort_order,
     } = req.body;
 
-    if (!name || !slug) {
+    if (!name?.trim() || !slug?.trim()) {
       return res.status(400).json({
         success: false,
-        message: "Name and slug are required",
+        message: "Name and slug are required.",
       });
     }
 
@@ -130,41 +130,44 @@ export const editCategory = async (req, res) => {
     if (!category) {
       return res.status(404).json({
         success: false,
-        message: "Category not found",
+        message: "Category not found.",
       });
     }
 
-    const existing = await getCategoryBySlug(slug);
+    const existing = await getCategoryBySlug(slug.trim());
 
-    if (existing && existing.id !== Number(id)) {
+    if (existing && Number(existing.id) !== Number(id)) {
       return res.status(409).json({
         success: false,
-        message: "Category slug already exists",
+        message: "Category slug already exists.",
       });
     }
 
+    // Keep the current image when no replacement is uploaded.
+    const image = req.file?.path || category.image || null;
+
     await updateCategory(id, {
-      name,
-      slug,
-      description,
+      name: name.trim(),
+      slug: slug.trim(),
+      description: description?.trim() || null,
       image,
-      status,
-      sort_order,
+      status: status || "active",
+      sort_order: Number(sort_order) || 0,
     });
 
     const updatedCategory = await getCategoryById(id);
 
-    res.json({
+    return res.json({
       success: true,
-      message: "Category updated successfully",
+      message: "Category updated successfully.",
       category: updatedCategory,
     });
   } catch (error) {
     console.error("Update category error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
-      message: "Failed to update category",
+      message: "Failed to update category.",
     });
   }
 };
