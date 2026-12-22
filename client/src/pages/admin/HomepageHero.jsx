@@ -135,225 +135,96 @@ const HomepageHero = () => {
     );
   }
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">
-          Homepage Hero
-        </h1>
+  
+return (
+  <div className="admin-form-page space-y-6">
+    <div>
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-orange-400">
+        MKS Control Center / Homepage
+      </p>
+      <h1 className="admin-form-heading mt-2 text-3xl">
+        Homepage Hero
+      </h1>
+      <p className="admin-form-description mt-2 text-sm">
+        Manage the main hero section displayed on your customer homepage.
+      </p>
+    </div>
 
-        <p className="mt-1 text-sm text-gray-500">
-          Manage the main hero section displayed on
-          your customer homepage.
-        </p>
+    {error && (
+      <div className="admin-form-message admin-form-error">{error}</div>
+    )}
+
+    {success && (
+      <div className="admin-form-message admin-form-success">{success}</div>
+    )}
+
+    <form
+      onSubmit={handleSubmit}
+      className="admin-form-card space-y-6 p-5 sm:p-7"
+    >
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {[
+          { name: "badge", label: "Badge", placeholder: "MKS Crackers", wide: true },
+          { name: "title", label: "Hero Title", placeholder: "Premium Quality Crackers", wide: true },
+          { name: "subtitle", label: "Subtitle", placeholder: "Celebrate Every Moment With Joy", wide: true, textarea: true },
+          { name: "primary_button_text", label: "Primary Button Text", placeholder: "Shop Now" },
+          { name: "primary_button_link", label: "Primary Button Link", placeholder: "/products" },
+          { name: "secondary_button_text", label: "Secondary Button Text", placeholder: "Explore Categories" },
+          { name: "secondary_button_link", label: "Secondary Button Link", placeholder: "/products" },
+          { name: "image", label: "Hero Image URL", placeholder: "Cloudinary image URL" },
+        ].map((field) => (
+          <div key={field.name} className={field.wide ? "md:col-span-2" : ""}>
+            <label htmlFor={field.name} className="admin-form-label">
+              {field.label}
+            </label>
+
+            {field.textarea ? (
+              <textarea
+                id={field.name}
+                name={field.name}
+                value={formData[field.name]}
+                onChange={handleChange}
+                rows={3}
+                placeholder={field.placeholder}
+                className="admin-form-textarea"
+              />
+            ) : (
+              <input
+                id={field.name}
+                name={field.name}
+                value={formData[field.name]}
+                onChange={handleChange}
+                placeholder={field.placeholder}
+                className="admin-form-input"
+              />
+            )}
+          </div>
+        ))}
+
+        <div>
+          <label htmlFor="status" className="admin-form-label">
+            Status
+          </label>
+          <select
+            id="status"
+            name="status"
+            value={formData.status}
+            onChange={handleChange}
+            className="admin-form-select"
+          >
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
       </div>
 
-      {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3">
-          <p className="text-sm font-medium text-red-600">
-            {error}
-          </p>
-        </div>
-      )}
-
-      {success && (
-        <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3">
-          <p className="text-sm font-medium text-green-600">
-            {success}
-          </p>
-        </div>
-      )}
-
-      <form
-        onSubmit={handleSubmit}
-        className="space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
-      >
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <div className="md:col-span-2">
-            <label
-              htmlFor="badge"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Badge
-            </label>
-
-            <input
-              id="badge"
-              name="badge"
-              value={formData.badge}
-              onChange={handleChange}
-              placeholder="Example: MKS Crackers"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            />
-          </div>
-
-          <div className="md:col-span-2">
-            <label
-              htmlFor="title"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Hero Title
-            </label>
-
-            <input
-              id="title"
-              name="title"
-              value={formData.title}
-              onChange={handleChange}
-              placeholder="Enter hero title"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            />
-          </div>
-
-          <div className="md:col-span-2">
-            <label
-              htmlFor="subtitle"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Subtitle
-            </label>
-
-            <textarea
-              id="subtitle"
-              name="subtitle"
-              value={formData.subtitle}
-              onChange={handleChange}
-              rows={3}
-              placeholder="Enter hero subtitle"
-              className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="primary_button_text"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Primary Button Text
-            </label>
-
-            <input
-              id="primary_button_text"
-              name="primary_button_text"
-              value={formData.primary_button_text}
-              onChange={handleChange}
-              placeholder="Shop Now"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="primary_button_link"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Primary Button Link
-            </label>
-
-            <input
-              id="primary_button_link"
-              name="primary_button_link"
-              value={formData.primary_button_link}
-              onChange={handleChange}
-              placeholder="/products"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="secondary_button_text"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Secondary Button Text
-            </label>
-
-            <input
-              id="secondary_button_text"
-              name="secondary_button_text"
-              value={formData.secondary_button_text}
-              onChange={handleChange}
-              placeholder="Explore Categories"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="secondary_button_link"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Secondary Button Link
-            </label>
-
-            <input
-              id="secondary_button_link"
-              name="secondary_button_link"
-              value={formData.secondary_button_link}
-              onChange={handleChange}
-              placeholder="/categories"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="image"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Hero Image URL
-            </label>
-
-            <input
-              id="image"
-              name="image"
-              value={formData.image}
-              onChange={handleChange}
-              placeholder="Cloudinary image URL"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="status"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Status
-            </label>
-
-            <select
-              id="status"
-              name="status"
-              value={formData.status}
-              onChange={handleChange}
-              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
-            >
-              <option value="active">
-                Active
-              </option>
-
-              <option value="inactive">
-                Inactive
-              </option>
-            </select>
-          </div>
-        </div>
-
-        <div className="border-t border-gray-100 pt-5">
-          <button
-            type="submit"
-            disabled={saving}
-            className="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {saving
-              ? "Saving..."
-              : "Save Hero"}
-          </button>
-        </div>
-      </form>
-    </div>
-  );
+      <div className="admin-form-divider border-t pt-5">
+        <button type="submit" disabled={saving} className="admin-form-button">
+          {saving ? "Saving..." : "✦ Save Hero"}
+        </button>
+      </div>
+    </form>
+  </div>
+);
 };
-
 export default HomepageHero;

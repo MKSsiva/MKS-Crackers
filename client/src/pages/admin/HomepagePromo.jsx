@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+
 import {
   getAdminHomepagePromo,
   updateHomepagePromo,
@@ -301,21 +302,21 @@ const HomepagePromo = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 md:p-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-8">
-          <p className="text-sm font-bold uppercase tracking-widest text-orange-600">
-            Homepage Management
-          </p>
+    <div className="admin-form-page min-h-screen p-4 md:p-8">
+      <div className="mx-auto max-w-6xl space-y-7">
+        <div className="admin-form-heading mb-8">
+  <p className="text-sm font-bold uppercase tracking-widest text-orange-400">
+    Homepage Management
+  </p>
 
-          <h1 className="mt-2 text-3xl font-black text-gray-900">
-            Promotion Banner
-          </h1>
+  <h1 className="mt-2 text-3xl font-black text-white">
+    Promotion Banner
+  </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
-            Manage up to 3 promotional images for your homepage slider.
-          </p>
-        </div>
+  <p className="mt-2 text-sm text-slate-400">
+    Manage up to 3 promotional images for your homepage slider.
+  </p>
+</div>
 
         {error && (
           <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
@@ -331,10 +332,10 @@ const HomepagePromo = () => {
 
         <form onSubmit={handleSubmit} className="space-y-7">
           {/* IMAGE MANAGEMENT */}
-          <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm md:p-7">
+          <section className="admin-form-card p-5 md:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-black text-gray-900">
+                <h2 className="text-xl font-black text-white">
                   Promo Banner Images
                 </h2>
                 <p className="mt-1 text-sm text-gray-500">
@@ -347,14 +348,14 @@ const HomepagePromo = () => {
               </span>
             </div>
 
-            <div className="mt-6 rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50/60 p-6 text-center">
+            <div className="mt-6 rounded-2xl border-2 border-dashed border-orange-400/40 bg-orange-500/5 p-6 text-center shadow-inner">
               <div className="text-5xl">🖼️</div>
 
-              <h3 className="mt-3 font-bold text-gray-800">
+              <h3 className="mt-3 font-bold text-slate-200">
                 Choose images from your device
               </h3>
 
-              <p className="mt-2 text-xs text-gray-500">
+              <p className="mt-2 text-xs text-slate-400">
                 JPG, PNG or WEBP · Maximum 5 MB per image · Up to 3 images
               </p>
 
@@ -385,7 +386,7 @@ const HomepagePromo = () => {
                   {imageUrls.map((url, index) => (
                     <div
                       key={`${url}-${index}`}
-                      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                      className="admin-form-card overflow-hidden transition duration-300 hover:-translate-y-1"
                     >
                       <img
                         src={url}
@@ -394,11 +395,11 @@ const HomepagePromo = () => {
                       />
 
                       <div className="p-3">
-                        <p className="text-sm font-bold text-gray-700">
+                        <p className="text-sm font-bold text-slate-300">
                           Banner Image {index + 1}
                         </p>
 
-                        <p className="mt-1 break-all text-xs text-gray-400">
+                        <p className="mt-1 break-all text-xs text-slate-500">
                           {url}
                         </p>
 
@@ -418,7 +419,7 @@ const HomepagePromo = () => {
 
             {/* LOCAL SELECTED IMAGES */}
             {selectedPreviews.length > 0 && (
-              <div className="mt-7">
+              <div className="admin-form-card overflow-hidden border border-orange-400/30">
                 <h3 className="mb-4 font-bold text-gray-800">
                   Selected Images — Not Uploaded Yet
                 </h3>
@@ -467,25 +468,27 @@ const HomepagePromo = () => {
           </section>
 
           {/* PROMOTION DETAILS */}
-          <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm md:p-7">
-            <h2 className="text-xl font-black text-gray-900">
-              Promotion Details
-            </h2>
+          <section className="admin-form-card p-5 md:p-7">
+  <h2 className="admin-form-subheading text-xl">
+    Promotion Details
+  </h2>
 
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
-              <div className="md:col-span-2">
-                <label className="mb-2 block text-sm font-bold text-gray-700">
-                  Promotion Title
-                </label>
-                <input
-                  name="title"
-                  value={form.title}
-                  onChange={handleChange}
-                  placeholder="Mega Diwali Sale"
-                  className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                  required
-                />
-              </div>
+  <div className="mt-6 grid gap-5 md:grid-cols-2">
+    <div className="md:col-span-2">
+      <label className="admin-form-label">
+        Promotion Title
+      </label>
+
+      <input
+        name="title"
+        value={form.title}
+        onChange={handleChange}
+        placeholder="Mega Diwali Sale"
+        className="admin-form-input"
+        required
+      />
+    </div>
+  
 
               <div>
                 <label className="mb-2 block text-sm font-bold text-gray-700">

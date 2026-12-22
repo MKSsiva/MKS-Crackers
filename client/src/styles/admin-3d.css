@@ -3,14 +3,44 @@
 
 .admin-3d {
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   min-width: 0;
-  overflow-x: hidden;
+
+  /* Allow the complete page to scroll vertically */
+  overflow-x: clip;
+  overflow-y: visible;
+
   color: #e8edf8;
   background:
     radial-gradient(circle at 10% 0%, rgba(59,91,180,.15), transparent 30%),
     radial-gradient(circle at 95% 10%, rgba(249,115,22,.10), transparent 28%),
     #080d1b;
+}
+
+/* Admin page content must grow naturally with its content */
+.admin-page-content {
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+}
+
+/* Prevent fixed mobile navigation from covering page content */
+@media (max-width: 1023px) {
+  .admin-page-content {
+    padding-bottom: 110px !important;
+  }
+}
+
+/* Desktop and tablet normal document scrolling */
+html,
+body {
+  min-height: 100%;
+  height: auto;
+}
+
+body {
+  overflow-y: auto;
 }
 
 .admin-3d *,
