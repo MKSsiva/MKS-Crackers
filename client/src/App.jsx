@@ -27,7 +27,8 @@ import HomepagePromo from "./pages/admin/HomepagePromo";
 import Categories from "./pages/admin/Categories";
 import AdminProducts from "./pages/admin/Products";
 import AdminOrders from "./pages/admin/AdminOrders";
-import FeatureManagement from "./pages/admin/Homepage/FeatureManagement"; 
+import HomepageFeatures from "./pages/admin/HomepageFeatures";
+// import FeatureManagement from "./pages/admin/Homepage/FeatureManagement"; 
 const App = () => {
   return (
     <Routes>
@@ -68,7 +69,11 @@ const App = () => {
           <Route path="homepage/hero" element={<HomepageHero />} />
           <Route path="homepage/promo" element={<HomepagePromo />} />
           {/* Homepage */}
-           <Route path="homepage/features" element={<FeatureManagement />} />
+           {/* <Route path="homepage/features" element={<FeatureManagement />} /> */}
+           <Route
+  path="homepage/features"
+  element={<HomepageFeatures />}
+/>
           <Route path="categories" element={<Categories />} />
           <Route path="products" element={<AdminProducts />} />
           <Route path="orders" element={<AdminOrders />} />
