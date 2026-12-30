@@ -24,8 +24,8 @@ router.get("/", listCategories);
 router.get("/:id", showCategory);
 
 // Admin only — rate-limited write operations
-router.post("/", verifyToken, requireAdmin, mutationLimiter, categoryUpload.single("image"), storeCategory);
-router.put("/:id", verifyToken, requireAdmin, mutationLimiter, categoryUpload.single("image"), editCategory);
-router.delete("/:id", verifyToken, requireAdmin, mutationLimiter, removeCategory);
+router.post("/", mutationLimiter, verifyToken, requireAdmin, categoryUpload.single("image"), storeCategory);
+router.put("/:id", mutationLimiter, verifyToken, requireAdmin, categoryUpload.single("image"), editCategory);
+router.delete("/:id", mutationLimiter, verifyToken, requireAdmin, removeCategory);
 
 export default router;
