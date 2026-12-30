@@ -1,13 +1,5 @@
-
-
-
-
-
-
-
-
-
 import { useEffect, useState } from "react";
+import api from "../../services/api";
 import {
   getCategories,
   createCategory,
@@ -34,6 +26,8 @@ const Categories = () => {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyForm);
+  const [imageFile, setImageFile] = useState(null);
+const [imagePreview, setImagePreview] = useState("");
 
   const loadCategories = async () => {
     try {
@@ -64,6 +58,15 @@ const Categories = () => {
     loadCategories();
   }, []);
 
+  const clearSelectedImage = () => {
+  if (imagePreview?.startsWith("blob:")) {
+    URL.revokeObjectURL(imagePreview);
+  }
+
+  setImageFile(null);
+  setImagePreview("");
+};
+
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm((previous) => ({ ...previous, [name]: value }));
@@ -91,6 +94,7 @@ const Categories = () => {
     setError("");
     setSuccess("");
     setShowForm(true);
+    clearSelectedImage();
   };
 
   const openEditForm = (category) => {
@@ -103,6 +107,8 @@ const Categories = () => {
       status: category.status || "active",
       sort_order: category.sort_order ?? 0,
     });
+    clearSelectedImage();
+setImagePreview(category.image || "");
     setError("");
     setSuccess("");
     setShowForm(true);
@@ -114,66 +120,69 @@ const Categories = () => {
     setShowForm(false);
     setEditingId(null);
     setForm(emptyForm);
+    clearSelectedImage();
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+ const handleSubmit = async (event) => {
+  event.preventDefault();
 
-    if (!form.name.trim()) {
-      setError("Category name is required.");
-      return;
+  if (!form.name.trim() || !form.slug.trim()) {
+    setError("Category name and slug are required.");
+    return;
+  }
+
+  try {
+    setSaving(true);
+    setError("");
+    setSuccess("");
+
+    const payload = new FormData();
+
+    payload.append("name", form.name.trim());
+    payload.append("slug", form.slug.trim());
+    payload.append("description", form.description.trim());
+    payload.append("status", form.status);
+    payload.append("sort_order", String(Number(form.sort_order) || 0));
+
+    if (imageFile) {
+      payload.append("image", imageFile);
     }
 
-    if (!form.slug.trim()) {
-      setError("Category slug is required.");
-      return;
+    const response =
+      editingId !== null
+        ? await api.put(`/categories/${editingId}`, payload)
+        : await api.post("/categories", payload);
+
+    const data = response?.data ?? response;
+
+    if (!data?.success) {
+      throw new Error(data?.message || "Failed to save category.");
     }
 
-    try {
-      setSaving(true);
-      setError("");
-      setSuccess("");
+    setSuccess(
+      editingId !== null
+        ? "Category updated successfully."
+        : "Category created successfully."
+    );
 
-      const payload = {
-        name: form.name.trim(),
-        slug: form.slug.trim(),
-        description: form.description.trim(),
-        image: form.image.trim(),
-        status: form.status,
-        sort_order: Number(form.sort_order) || 0,
-      };
+    clearSelectedImage();
+    setShowForm(false);
+    setEditingId(null);
+    setForm(emptyForm);
 
-      const response =
-        editingId !== null
-          ? await updateCategory(editingId, payload)
-          : await createCategory(payload);
+    await loadCategories();
+  } catch (err) {
+    console.error("Save category error:", err);
 
-      const data = response?.data ?? response;
-
-      if (!data?.success) {
-        setError(data?.message || "Failed to save category.");
-        return;
-      }
-
-      setSuccess(
-        editingId !== null
-          ? "Category updated successfully."
-          : "Category created successfully."
-      );
-
-      setShowForm(false);
-      setEditingId(null);
-      setForm(emptyForm);
-      await loadCategories();
-    } catch (err) {
-      console.error("Save category error:", err);
-      setError(
-        err.response?.data?.message || "Failed to save category."
-      );
-    } finally {
-      setSaving(false);
-    }
-  };
+    setError(
+      err.response?.data?.message ||
+        err.message ||
+        "Failed to save category."
+    );
+  } finally {
+    setSaving(false);
+  }
+};
 
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this category?")) {
@@ -313,19 +322,72 @@ const Categories = () => {
               />
             </div>
 
-            <div className="min-w-0">
-              <label className="mb-2 block text-sm font-bold text-gray-300">
-                Image URL
-              </label>
-              <input
-                type="text"
-                name="image"
-                value={form.image}
-                onChange={handleChange}
-                placeholder="https://..."
-                className={fieldClass}
-              />
-            </div>
+            <div className="min-w-0 sm:col-span-2">
+  <label className="mb-2 block text-sm font-bold text-gray-300">
+    Category Image
+  </label>
+
+  <div className="rounded-2xl border border-dashed border-orange-400/30 bg-white/[0.03] p-4 transition duration-300 hover:border-orange-400/70 hover:bg-orange-500/[0.04]">
+    <input
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      onChange={(event) => {
+        const file = event.target.files?.[0];
+
+        if (!file) return;
+
+        if (file.size > 5 * 1024 * 1024) {
+          setError("Image must be 5 MB or smaller.");
+          event.target.value = "";
+          return;
+        }
+
+        clearSelectedImage();
+
+        setImageFile(file);
+        setImagePreview(URL.createObjectURL(file));
+        setError("");
+      }}
+      className="block w-full text-sm text-gray-300 file:mr-4 file:rounded-lg file:border-0 file:bg-gradient-to-r file:from-orange-500 file:to-red-500 file:px-4 file:py-2 file:font-bold file:text-white hover:file:opacity-90"
+    />
+
+    <p className="mt-2 text-xs text-gray-500">
+      JPG, PNG or WEBP · Maximum size 5 MB
+    </p>
+
+    {imagePreview && (
+      <div className="mt-4 flex flex-wrap items-center gap-4">
+        <img
+          src={imagePreview}
+          alt="Category preview"
+          className="h-28 w-28 rounded-xl border border-orange-400/20 object-cover shadow-lg shadow-orange-500/10"
+        />
+
+        <div className="min-w-0">
+          <p className="text-sm font-bold text-green-300">
+            {imageFile ? "New image selected" : "Current category image"}
+          </p>
+
+          <p className="mt-1 text-xs text-gray-400">
+            {imageFile
+              ? imageFile.name
+              : "Upload a new image to replace this one."}
+          </p>
+
+          {imageFile && (
+            <button
+              type="button"
+              onClick={clearSelectedImage}
+              className="mt-2 text-xs font-bold text-red-300 hover:text-red-200"
+            >
+              Remove selected image
+            </button>
+          )}
+        </div>
+      </div>
+    )}
+  </div>
+</div>
 
             <div className="min-w-0">
               <label className="mb-2 block text-sm font-bold text-gray-300">

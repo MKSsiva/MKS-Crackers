@@ -2,16 +2,6 @@ import multer from "multer";
 import { CloudinaryStorage } from "multer-storage-cloudinary";
 import cloudinary from "../config/cloudinary.js";
 
-const storage = new CloudinaryStorage({
-  cloudinary,
-
-  params: {
-    folder: "mks-crackers/products",
-    allowed_formats: ["jpg", "jpeg", "png", "webp"],
-    resource_type: "image",
-  },
-});
-
 const fileFilter = (req, file, cb) => {
   const allowedTypes = [
     "image/jpeg",
@@ -29,15 +19,33 @@ const fileFilter = (req, file, cb) => {
   cb(null, true);
 };
 
-const upload = multer({
-  storage,
+const createImageUpload = (folder) => {
+  const storage = new CloudinaryStorage({
+    cloudinary,
+    params: {
+      folder,
+      allowed_formats: ["jpg", "jpeg", "png", "webp"],
+      resource_type: "image",
+    },
+  });
 
-  limits: {
-    fileSize: 5 * 1024 * 1024,
-    files: 1,
-  },
+  return multer({
+    storage,
+    limits: {
+      fileSize: 5 * 1024 * 1024,
+      files: 1,
+    },
+    fileFilter,
+  });
+};
 
-  fileFilter,
-});
+// Product images
+const productUpload = createImageUpload("mks-crackers/products");
 
-export default upload;
+// Category images
+export const categoryUpload = createImageUpload(
+  "mks-crackers/categories"
+);
+
+// Keep the default export for existing product routes.
+export default productUpload;
